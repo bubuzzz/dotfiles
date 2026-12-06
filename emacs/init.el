@@ -55,7 +55,7 @@
 (defvar my/font "JetBrainsMono Nerd Font-16")
 
 (defvar my/document-modes '(org-mode))
-(defvar my/document-body-width 90)
+(defvar my/document-fill-column 80)
 
 (defvar my/leader "SPC")
 
@@ -105,9 +105,9 @@
 (defvar my/project-switch-command 'project-dired)
 
 (defvar my/themes
-  '((doom-homage-black . dark)
-    (doom-tomorrow-day . light)
-    (kanagawa-dragon   . dark)))
+  '((kanagawa-dragon   . dark)
+    (doom-homage-black . dark)
+    (doom-tomorrow-day . light)))
 
 (defvar my/lsp-servers
   '(((python-mode python-ts-mode) . ("basedpyright-langserver" "--stdio"))))
@@ -125,9 +125,9 @@
 (defvar my/org-headline-bullets '("◉" "○" "✸" "✿" "♦"))
 
 (defvar my/org-item-bullets
-  '((?+ . "•")
-    (?- . "◦")
-    (?* . "•")))
+  '((?+ . ?•)
+    (?- . ?◦)
+    (?* . ?•)))
 
 (defvar my/org-key-theme '(navigation insert textobjects additional calendar))
 
@@ -247,7 +247,7 @@ PDFs are deliberately absent: they stay in Emacs.")
 (config-path-set my/exec-paths)
 (config-cache-set my/cache-dir)
 (config-ui-set my/font)
-(config-ui-document-set my/document-modes my/document-body-width)
+(config-ui-document-set my/document-modes my/document-fill-column)
 (config-dired-set)
 (config-evil-set)
 (config-dashboard-set my/dashboard-items my/dashboard-widgets my/dashboard-title-height)
@@ -274,13 +274,12 @@ PDFs are deliberately absent: they stay in Emacs.")
 
 ;; Wide org tables: truncate rather than wrap, so column shrinking works
 ;; (C-c C-c on a table with a <n> width cookie; C-c TAB toggles a column).
-;; olivetti-mode centres the text but also switches on visual-line-mode,
-;; which wraps table rows mid-cell — so undo just the wrapping part,
-;; after olivetti has run.  org-startup-truncated is t in config-org.el.
+;; Make sure nothing (e.g. visual-line-mode) wraps table rows mid-cell:
+;; truncate long lines instead.  org-startup-truncated is t in config-org.el.
 (setq org-startup-align-all-tables t)
 
 (defun my/org-no-wrap ()
-  "Keep olivetti's centring, drop its line wrapping."
+  "Truncate long lines in org instead of wrapping them."
   (visual-line-mode -1)
   (setq-local truncate-lines t
               word-wrap nil))

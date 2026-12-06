@@ -10,11 +10,15 @@
   (add-hook 'prog-mode-hook #'display-line-numbers-mode)
   (add-hook 'text-mode-hook #'display-line-numbers-mode))
 
-(defun config-ui-document-set (modes width)
-  "Centre buffer text in a WIDTH-column body for each mode in MODES."
-  (with-eval-after-load 'olivetti
-    (setq-default olivetti-body-width width))
+(defun config-ui-document-set (modes column)
+  "Highlight characters past COLUMN for MODES (built-in `whitespace-mode').
+`fill-column' is set to COLUMN too, so M-q / auto-fill wrap at the limit."
   (dolist (mode modes)
-    (add-hook (intern (format "%s-hook" mode)) #'olivetti-mode)))
+    (add-hook (intern (format "%s-hook" mode))
+              (lambda ()
+                (setq-local fill-column column
+                            whitespace-line-column nil ; nil = use fill-column
+                            whitespace-style '(face lines-tail))
+                (whitespace-mode 1)))))
 
 (provide 'config-ui)
