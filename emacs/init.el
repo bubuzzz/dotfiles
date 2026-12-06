@@ -109,6 +109,14 @@
     (doom-homage-black . dark)
     (doom-tomorrow-day . light)))
 
+;; Per-theme face overrides: (THEME (FACE . ATTRIBUTES) ...).
+;; whitespace-line = text past the fill column.  For kanagawa-dragon: the
+;; theme's own diff-delete red (winter-red bg, dragon-red text).
+;; Softer: "#49443C" / "#c4b28a" (amber); quietest: "#393836" (grey bg).
+(defvar my/theme-faces
+  '((kanagawa-dragon
+     (whitespace-line :background "#43242B" :foreground "#c4746e"))))
+
 (defvar my/lsp-servers
   '(((python-mode python-ts-mode) . ("basedpyright-langserver" "--stdio"))))
 
@@ -255,6 +263,7 @@ PDFs are deliberately absent: they stay in Emacs.")
 (config-completion-set my/completion-count my/completion-keys)
 (config-project-set my/project-list-file my/project-markers my/project-switch-command)
 (config-theme-set my/themes)
+(config-theme-faces-set my/theme-faces)
 (config-statusline-set)
 (config-lsp-set my/lsp-servers my/lsp-keys)
 (config-org-set my/org-headline-bullets my/org-item-bullets my/org-key-theme
